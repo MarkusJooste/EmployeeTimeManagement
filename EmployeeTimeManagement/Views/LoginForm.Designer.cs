@@ -107,6 +107,7 @@
             this.Controls.Add(this.lblPin);
             this.Controls.Add(this.lblTitle);
             this.Name = "LoginForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "LoginForm";
             this.ResumeLayout(false);
             this.PerformLayout();

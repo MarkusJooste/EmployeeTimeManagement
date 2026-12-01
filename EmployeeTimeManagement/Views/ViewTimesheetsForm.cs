@@ -58,6 +58,7 @@ namespace EmployeeTimeManagement.Views
             Disposed += (sender, e) => buttonTips.Dispose();
 
             dgvTimesheets.SelectionChanged += (sender, e) => UpdateSignOffButton();
+            dgvTimesheets.DataBindingComplete += (sender, e) => FormatHourColumns();
 
             ShowWeekly();
         }
@@ -195,6 +196,21 @@ namespace EmployeeTimeManagement.Views
             dgvTimesheets.DataSource = new BindingList<TimesheetSummary>(shownRows);
             ShowTotals(shownRows);
             UpdateSignOffButton();
+        }
+
+        // The grid makes its columns from TimesheetSummary, so the hours (its decimal
+        // columns) are formatted once bound: two decimals, as on the PDFs, rather than the
+        // database's 7.1333, and right-aligned so they add up by eye.
+        private void FormatHourColumns()
+        {
+            foreach (DataGridViewColumn column in dgvTimesheets.Columns)
+            {
+                if (column.ValueType == typeof(decimal))
+                {
+                    column.DefaultCellStyle.Format = "N2";
+                    column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                }
+            }
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)

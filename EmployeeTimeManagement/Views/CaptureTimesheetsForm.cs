@@ -191,6 +191,18 @@ namespace EmployeeTimeManagement.Views
             notesColumn.Width = 150;
             notesColumn.MaxInputLength = 255;
             dgvCapture.Columns.Add(notesColumn);
+
+            // The columns share the grid's whole width, so a big screen spreads them out.
+            // Each keeps the width above as its minimum and takes a share in proportion to
+            // it; Notes takes the most, as the column with the most to show.
+            foreach (DataGridViewColumn column in dgvCapture.Columns)
+            {
+                column.MinimumWidth = column.Width;
+                column.FillWeight = column.Width;
+            }
+
+            notesColumn.FillWeight = 300;
+            dgvCapture.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
         // Adds one of the six free-text time columns.
@@ -418,7 +430,9 @@ namespace EmployeeTimeManagement.Views
         // Reacts to the two cells that change the rest of the row: employee and status.
         private void dgvCapture_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if (isSettingCells || e.RowIndex < 0)
+            // Column -1 is the row header: setting its "S" or "U" marker raises this event
+            // too, and has no column to look up.
+            if (isSettingCells || e.RowIndex < 0 || e.ColumnIndex < 0)
             {
                 return;
             }

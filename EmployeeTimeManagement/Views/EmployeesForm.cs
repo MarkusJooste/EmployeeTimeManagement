@@ -51,6 +51,7 @@ namespace EmployeeTimeManagement.Views
             employeeController = new EmployeeController();
             editorFields = BuildEditorFields();
             cboMaritalStatus.Items.AddRange(MaritalStatuses.All());
+            ScaleEditorWithWindow();
             LoadData();
         }
 
@@ -737,9 +738,20 @@ namespace EmployeeTimeManagement.Views
             ShowEditorForUpdate();
         }
 
+        // Saving checks the ID number and writes several tables, each a trip to the server, so
+        // the cursor shows the program is busy until it is done.
         private void btnSave_Click(object sender, EventArgs e)
         {
-            Save();
+            Cursor.Current = Cursors.WaitCursor;
+
+            try
+            {
+                Save();
+            }
+            finally
+            {
+                Cursor.Current = Cursors.Default;
+            }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
